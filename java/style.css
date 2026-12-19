@@ -1,0 +1,445 @@
+/* le fond de la page */
+.Accueil {
+    margin: 0;
+    min-height: 100vh;
+    background-color: black;
+}
+
+/* la video je la cache */
+#bg-video {
+    display: none;
+}
+
+/* le haut de la page, 110px a gauche pour pas toucher le burger */
+.barre_haut {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 30px 30px 110px;
+}
+
+/* le gros titre */
+#titre_head {
+    color: white;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 100px;
+}
+
+/* le bouton dark mode */
+#btn_mode {
+    align-self: center;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid white;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* le bouton burger, fixed pour qu'il reste en haut meme si on descend */
+#btn_burger {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    width: 50px;
+    height: 50px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 30;
+}
+
+/* les 3 barres, la transition c'est pour que ca bouge doucement */
+#btn_burger span {
+    position: absolute;
+    left: 8px;
+    width: 34px;
+    height: 4px;
+    border-radius: 4px;
+    background: white;
+    transition: top 0.4s, transform 0.4s, opacity 0.3s;
+}
+
+/* la place des 3 barres */
+#btn_burger span:nth-child(1) { top: 13px; }
+#btn_burger span:nth-child(2) { top: 23px; }
+#btn_burger span:nth-child(3) { top: 33px; }
+
+/* menu ouvert, la barre du haut descend et tourne */
+#btn_burger.ouvert span:nth-child(1) {
+    top: 23px;
+    transform: rotate(45deg);
+}
+
+/* la barre du milieu disparait */
+#btn_burger.ouvert span:nth-child(2) {
+    opacity: 0;
+}
+
+/* la barre du bas monte et tourne, ca fait une croix */
+#btn_burger.ouvert span:nth-child(3) {
+    top: 23px;
+    transform: rotate(-45deg);
+}
+
+/* le fond sombre, invisible au debut */
+#fond {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+    z-index: 15;
+}
+
+/* menu ouvert, le fond apparait */
+#fond.ouvert {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* le menu, translateX(-100%) le cache a gauche */
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 110px 30px 30px 30px;
+    background: #1a1a1a;
+    border-right: 1px solid white;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+    font-family: 'Belisa plumilla manual', sans-serif;
+}
+
+/* menu ouvert, il revient a sa place */
+.menu.ouvert {
+    transform: translateX(0);
+}
+
+/* les liens du menu */
+.menu a {
+    color: white;
+    font-size: 34px;
+    text-decoration: none;
+}
+
+/* le lien devient jaune quand la souris passe dessus */
+.menu a:hover {
+    color: #f5c542;
+}
+
+/* le logo epees de la page combat, c'est une image png */
+.logo_epees {
+    width: 150px;
+    height: 150px;
+}
+
+/* la grande boite du combat, margin auto pour la centrer */
+.arene {
+    width: 900px;
+    margin: 30px auto;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 26px;
+}
+
+/* un personnage a gauche et un a droite */
+.terrain {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* chaque personnage avec sa barre de vie */
+.joueur {
+    width: 250px;
+}
+
+/* l'image du personnage */
+.corps {
+    width: 150px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Arthur avance vers la droite */
+#corps1.avance {
+    transform: translateX(200px);
+}
+
+/* Hector avance vers la gauche */
+#corps2.avance {
+    transform: translateX(-200px);
+}
+
+/* le personnage touche penche et devient transparent */
+.corps.touche {
+    transform: rotate(-20deg);
+    opacity: 0.3;
+}
+
+/* le texte rouge des degats */
+.degats {
+    height: 40px;
+    margin: 0;
+    color: red;
+    font-size: 40px;
+}
+
+/* le fond rouge de la barre de vie */
+.barre {
+    height: 20px;
+    background: #660000;
+    border: 1px solid white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* la partie verte, sa largeur change avec la vie */
+.vie {
+    width: 100%;
+    height: 100%;
+    background: #33cc33;
+    transition: width 0.5s;
+}
+
+/* le bouton lancer le combat */
+#btn_combat {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid white;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* les deux boites de texte cote a cote */
+.presentation {
+    display: flex;
+}
+
+/* la boite presentation, overflow-y auto met une barre si le texte est trop long */
+.pres {
+    width: 450px;
+    height: 360px;
+    margin: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    overflow-y: auto;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 21px;
+}
+
+/* la boite actualites, pareil mais plus large */
+.actu {
+    width: 900px;
+    height: 360px;
+    margin: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    overflow-y: auto;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 21px;
+}
+
+/* quand la souris passe dessus la boite grossit et brille */
+.pres:hover,
+.actu:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+/* la boite des DLC */
+.dlc {
+    width: 1420px;
+    height: 360px;
+    margin: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    overflow-y: auto;
+}
+
+/* le titre de la boite DLC */
+#titre_dlc {
+    display: flex;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 40px;
+    justify-content: center;
+}
+
+/* les logos cote a cote */
+.logos_dlc {
+    display: flex;
+    justify-content: space-around;
+}
+
+/* les logos grossissent quand la souris passe dessus */
+#ds_logo_p:hover,
+#dsg_logo_p:hover,
+#dss_logo_p:hover,
+#dsh_logo_p:hover,
+#dst_logo_p:hover,
+#perso_link:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+/* la boite wiki et la boite perso cote a cote */
+.wiki_perso {
+    display: flex;
+    justify-content: space-around;
+}
+
+/* la petite boite du wiki */
+.wiki {
+    display: flex;
+    justify-content: space-around;
+    width: 230px;
+    height: 200px;
+    margin: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    overflow-y: auto;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 22px;
+}
+
+/* la boite des personnages */
+.perso {
+    display: flex;
+    justify-content: space-between;
+    width: 1000px;
+    height: 200px;
+    margin: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    overflow-y: auto;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 20px;
+}
+
+/* la boite wiki grossit quand la souris passe dessus */
+.wiki:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+/* la boite des reseaux sociaux */
+.reseau_s {
+    display: flex;
+    justify-content: space-around;
+    width: 1420px;
+    height: 125px;
+    margin: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    overflow-y: auto;
+    font-family: 'Belisa plumilla manual', sans-serif;
+    font-size: 22px;
+}
+
+/* les logos des reseaux grossissent un peu */
+.reseau_s a:hover {
+    transform: scale(1.05);
+}
+
+/* le mode clair est tout en bas exprès, sinon les regles du dessus passent devant */
+
+/* fond de la page en gris clair */
+.Accueil.light {
+    background-color: #f2f2f2;
+}
+
+/* titres en noir */
+#titre_head.light,
+#titre_dlc.light {
+    color: black;
+}
+
+/* les boites avec du texte noir */
+.pres.light,
+.actu.light,
+.dlc.light,
+.wiki.light,
+.perso.light,
+.reseau_s.light,
+.arene.light {
+    background: rgba(0, 0, 0, 0.08);
+    color: black;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/* le menu en gris clair */
+.menu.light {
+    background: #dddddd;
+    border-right: 1px solid black;
+}
+
+/* liens du menu en noir */
+.menu.light a {
+    color: black;
+}
+
+/* les boutons en noir */
+.light #btn_mode,
+.light #btn_combat {
+    background: rgba(0, 0, 0, 0.08);
+    color: black;
+    border: 1px solid black;
+}
+
+/* barres du burger en noir */
+.light #btn_burger span {
+    background: black;
+}
+
+/* contour de la barre de vie en noir */
+.light .barre {
+    border-color: black;
+}
+
+/* invert(1) inverse les couleurs, les epees blanches deviennent noires */
+.light .logo_epees {
+    filter: invert(1);
+}

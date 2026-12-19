@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- page en francais -->
+<html lang="fr">
+
+<head>
+    <!-- pour les accents -->
+    <meta charset="UTF-8">
+    <!-- le titre dans l'onglet -->
+    <title>Don't Starve</title>
+    <!-- mon fichier css -->
+    <link href="style.css" rel="stylesheet">
+    <!-- la police belisa -->
+    <link href="https://fonts.cdnfonts.com/css/belisa-plumilla-manual" rel="stylesheet">
+</head>
+
+<body class="Accueil">
+
+    <!-- le bouton burger, les 3 span ce sont les 3 barres -->
+    <button id="btn_burger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- le fond sombre derriere le menu -->
+    <div id="fond"></div>
+
+    <!-- le menu sur le cote -->
+    <div id="menu" class="menu">
+        <a href="index.html">🏠 Accueil</a>
+        <a href="index.html">Reign of Giants</a>
+        <a href="index.html">Shipwrecked</a>
+        <a href="index.html">Hamlet</a>
+        <a href="index.html">Together</a>
+        <a href="index.html">Personnages</a>
+        <a href="combat.html">⚔️ Combat</a>
+    </div>
+
+    <div>
+        <!-- la video de fond, elle est cachee avec le css -->
+        <video autoplay muted loop id="bg-video">
+            <source src="don't_starve_backg_1(2).mp4">
+        </video>
+
+        <!-- le haut de la page avec les logos, le titre et le bouton dark mode -->
+        <div class="barre_haut">
+            <img id="logo_gauche" src="image/Don't_Starve_Logo1.png" alt="" width="250" height="250">
+            <h1 id="titre_head">
+                Don't starve
+            </h1>
+            <button id="btn_mode">☀️ Light Mode</button>
+            <img id="logo_droite" src="image/Don't_Starve_Logo1.png" alt="" width="250" height="250">
+        </div>
+
+        <!-- les deux boites de texte cote a cote -->
+        <div class="presentation">
+
+            <!-- la presentation du jeu -->
+            <div class="pres">
+                <p>Don't Starve est un jeu de survie développé par Klei Entertainment. Le joueur incarne Wilson, un scientifique piégé dans un monde sombre et hostile où il doit survivre le plus longtemps possible.</p>
+
+                <p>Dans Don't Starve, il faut récolter des ressources, fabriquer des outils, construire un camp et gérer plusieurs besoins essentiels comme la faim, la santé et la santé mentale. Les nuits sont particulièrement dangereuses, car l'obscurité cache de nombreuses créatures prêtes à attaquer.</p>
+
+                <p>Le jeu se distingue par sa direction artistique inspirée de Tim Burton, son univers mystérieux et sa difficulté élevée. Chaque partie est différente grâce à la génération aléatoire du monde, ce qui pousse les joueurs à s'adapter constamment et à apprendre de leurs erreurs.</p>
+            </div>
+
+            <!-- les actualites -->
+            <div class="actu">
+                <p>Depuis 2025-2026, Klei Entertainment continue d'ajouter régulièrement du contenu à Don't Starve Together. En juin 2026, la mise à jour "From Beyond: Cursed Confrontation Part 1" a introduit un nouveau boss, une nouvelle zone appelée Sanctum, de nouveaux objets et une suite à l'arc narratif "From Beyond".</p>
+
+                <p>En août 2026, une mise à jour intermédiaire nommée "No Day at the Beach" a ajouté des récompenses de connexion, des cosmétiques estivaux et un court-métrage d'animation lié à l'univers du jeu. Les développeurs ont également confirmé travailler sur la suite de l'histoire principale.</p>
+
+                <p>Une autre grande nouveauté est la sortie de Don't Starve Together: Pocket Edition sur Android et iOS, permettant désormais de jouer à la version multijoueur sur mobile.</p>
+
+                <p>Enfin, Klei Entertainment a annoncé Don't Starve: Elsewhere, un nouveau projet se déroulant dans l'univers de Don't Starve, marquant le retour de la licence avec une expérience de survie inédite.</p>
+
+                <p>Date de sortie originale : Don't Starve est sorti en 2013, tandis que Don't Starve Together, la version multijoueur, est sorti en 2016.</p>
+            </div>
+        </div>
+
+        <!-- la boite avec les logos des jeux, chaque image est un lien -->
+        <div class="dlc">
+            <h1 id="titre_dlc">Différents jeux ou DLC don't starve</h1>
+            <div class="logos_dlc">
+                <a href="index.html"><img id="ds_logo_p" src="image/Don't_Starve_Logo1.png" alt="" width="200" height="200"></a>
+                <a href="index.html"><img id="dsg_logo_p" src="image/RoG_Logo.webp" alt="" width="200" height="200"></a>
+                <a href="index.html"><img id="dss_logo_p" src="image/Shipwrecked_Logo1.webp" alt="" width="200" height="200"></a>
+                <a href="index.html"><img id="dsh_logo_p" src="image/Hamlet_Logo1.webp" alt="" width="200" height="200"></a>
+                <a href="index.html"><img id="dst_logo_p" src="image/dst_logo.webp" alt="" width="200" height="200"></a>
+            </div>
+        </div>
+
+        <!-- la boite wiki et la boite personnages cote a cote -->
+        <div class="wiki_perso">
+
+            <!-- le wiki -->
+            <div class="wiki">
+                <a href="https://dontstarve.fandom.com/wiki/Don%27t_Starve_Wiki"><img src="image/fandom_logo2.webp" width="150" height="150"></a>
+                <a>Fandom/Wiki du jeu pour toute les informations dont vous avez besoin</a>
+            </div>
+
+            <!-- les personnages -->
+            <div class="perso">
+                <a href="index.html"><img id="perso_link" src="image/Wilson.webp" alt="" width="150" height="170"></a>
+                <a>Les personnages de Don't Starve possèdent un style visuel unique inspiré des dessins gothiques et de l'univers de Tim Burton. Chaque survivant se distingue par son apparence, sa personnalité et ses capacités spéciales, tout en conservant un design sombre, détaillé et légèrement inquiétant.</a>
+
+                <a>Du scientifique Wilson à la pyromane Willow, en passant par le puissant Wolfgang ou la mystérieuse Wendy, chaque personnage offre une façon différente d'aborder la survie. Cette diversité encourage les joueurs à adapter leur stratégie tout en découvrant les nombreuses histoires cachées de l'univers du jeu.</a>
+            </div>
+        </div>
+
+        <!-- les reseaux sociaux -->
+        <div class="reseau_s">
+            <a href="https://x.com/klei"><img src="image/logo_x.avif" alt="logo X" height="100" width="100"></a>
+            <a href="https://www.instagram.com/kleientertainment/"><img src="image/logo_insta.png" alt="logo insta" height="100" width="100"></a>
+            <a href="https://www.tiktok.com/tag/dontstarve"><img src="image/logo_tiktok.avif" alt="logo tiktok" height="100" width="100"></a>
+            <a href="https://www.facebook.com/DontStarveFR/?locale=fr_FR"><img src="image/logo_facebook.webp" alt="logo facebook" height="100" width="100"></a>
+        </div>
+    </div>
+
+    <!-- mon javascript -->
+    <script src="script.js"></script>
+</body>
+</html>

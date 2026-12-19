@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- page en francais -->
+<html lang="fr">
+
+<head>
+    <!-- pour les accents -->
+    <meta charset="UTF-8">
+    <!-- le titre dans l'onglet -->
+    <title>Combat - Don't Starve</title>
+    <!-- mon fichier css -->
+    <link href="style.css" rel="stylesheet">
+    <!-- la police belisa -->
+    <link href="https://fonts.cdnfonts.com/css/belisa-plumilla-manual" rel="stylesheet">
+</head>
+
+<body class="Accueil">
+
+    <!-- le bouton burger, les 3 span ce sont les 3 barres -->
+    <button id="btn_burger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- le fond sombre derriere le menu -->
+    <div id="fond"></div>
+
+    <!-- le menu sur le cote -->
+    <div id="menu" class="menu">
+        <a href="index.html">🏠 Accueil</a>
+        <a href="index.html">Reign of Giants</a>
+        <a href="index.html">Shipwrecked</a>
+        <a href="index.html">Hamlet</a>
+        <a href="index.html">Together</a>
+        <a href="index.html">Personnages</a>
+        <a href="combat.html">⚔️ Combat</a>
+    </div>
+
+    <!-- le haut de la page -->
+    <div class="barre_haut">
+        <!-- logo epees a gauche -->
+        <img class="logo_epees" src="image/epees.png" alt="epees">
+        <h1 id="titre_head">Combat</h1>
+        <!-- le bouton dark mode, faut pas l'enlever sinon le script bug -->
+        <button id="btn_mode">☀️ Light Mode</button>
+        <!-- logo epees a droite -->
+        <img class="logo_epees" src="image/epees.png" alt="epees">
+    </div>
+
+    <!-- la boite du combat -->
+    <div class="arene">
+
+        <!-- les deux personnages -->
+        <div class="terrain">
+
+            <!-- Arthur -->
+            <div class="joueur">
+                <p class="degats" id="degats1"></p>
+                <img class="corps" id="corps1" src="image/arthur.png" alt="Arthur">
+                <p>Arthur</p>
+                <!-- la barre de vie, le vert est dans le rouge -->
+                <div class="barre"><div class="vie" id="vie1"></div></div>
+                <p id="pv1">100 PV</p>
+            </div>
+
+            <!-- Hector -->
+            <div class="joueur">
+                <p class="degats" id="degats2"></p>
+                <img class="corps" id="corps2" src="image/hector.png" alt="Hector">
+                <p>Hector</p>
+                <div class="barre"><div class="vie" id="vie2"></div></div>
+                <p id="pv2">100 PV</p>
+            </div>
+
+        </div>
+
+        <!-- le texte qui dit ce qui se passe -->
+        <p id="message">Clique sur le bouton pour lancer le combat !</p>
+
+        <button id="btn_combat">Lancer le combat</button>
+    </div>
+
+    <!-- mes scripts, combat.js en dernier -->
+    <script src="script.js"></script>
+    <script src="combat.js"></script>
+</body>
+</html>
